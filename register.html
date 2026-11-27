@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа | BEST CONCRETE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">BEST <span>CONCRETE</span></div>
+    <p class="menu-title">ГЛАВНОЕ МЕНЮ</p>
+
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="cart.html">Корзина</a>
+    <a class="active" href="register.html">Оформить заказ</a>
+    <a href="delivery.html">Доставка</a>
+    <a href="certeficates.html">Сертификаты</a>
+    <a href="contact.html">Контакты</a>
+</aside>
+
+<main class="main content">
+    <div class="form-box">
+
+        <p class="green-text">BEST CONCRETE SPACER</p>
+        <h1>Оформление заказа</h1>
+        <p class="description">Заполните форму для заказа продукции.</p>
+
+        <form id="order-form">
+
+            <label for="name">Ваше имя</label>
+            <input id="name" name="name" type="text"
+                   placeholder="Введите имя" required>
+
+            <label for="phone">Ваш телефон</label>
+            <input id="phone" name="phone" type="tel"
+                   placeholder="+998" required>
+
+            <label for="city">Ваш город</label>
+            <input id="city" name="city" type="text"
+                   placeholder="Введите город" required>
+
+            <label for="size">Размер фиксатора</label>
+            <select id="size" name="size" required>
+                <option value="">Выберите размер</option>
+                <option value="25 мм">25 мм</option>
+                <option value="30 мм">30 мм</option>
+                <option value="40 мм">40 мм</option>
+            </select>
+
+            <label for="quantity">Количество</label>
+            <input id="quantity" name="quantity" type="number"
+                   min="1" placeholder="Количество" required>
+
+            <button type="submit">Отправить заявку</button>
+
+        </form>
+
+        <p id="form-message"></p>
+
+    </div>
+</main>
+
+<script>
+
+const BOT_TOKEN = "9197618312:AAHODQ0doO3C-3m1WIBhV_nZ4UbO_-vBD48";
+const CHAT_ID = -1005885660079;
+
+document.getElementById("order-form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const form = this;
+
+    const name = form.querySelector("#name").value;
+    const phone = form.querySelector("#phone").value;
+    const city = form.querySelector("#city").value;
+    const size = form.querySelector("#size").value;
+    const quantity = form.querySelector("#quantity").value;
+
+    const message = `
+🆕 НОВАЯ ЗАЯВКА
+
+👤 Имя: ${name}
+📞 Телефон: ${phone}
+📍 Город: ${city}
+📦 Размер: ${size}
+🔢 Количество: ${quantity}
+
+BEST CONCRETE SPACER
+`;
+
+    try {
+        const response = await fetch(
+            `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!result.ok) {
+            throw new Error(result.description);
+        }
+
+        alert("Заявка успешно отправлена!");
+        form.reset();
+
+    } catch (error) {
+        console.error(error);
+        alert("Ошибка отправки заявки!");
+    }
+});
+
+</script>
+<script src="js/translations.js"></script>
+
+</body>
+</html>

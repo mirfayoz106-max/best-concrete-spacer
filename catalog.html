@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог | BEST CONCRETE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">BEST <span>CONCRETE</span></div>
+
+    <div class="language-switcher">
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="uz">UZ</button>
+        <button type="button" data-lang="en">EN</button>
+    </div>
+
+    <p class="menu-title" data-i18n="menu">ГЛАВНОЕ МЕНЮ</p>
+
+    <a href="index.html" data-i18n="home">Главная</a>
+    <a class="active" href="catalog.html" data-i18n="catalog">Каталог</a>
+    <a href="cart.html" data-i18n="cart">Корзина</a>
+    <a href="register.html" data-i18n="order">Оформить заказ</a>
+    <a href="contact.html" data-i18n="contacts">Контакты</a>
+</aside>
+
+<main class="main content">
+
+    <p class="green-text">BEST CONCRETE SPACER</p>
+
+    <h1 data-i18n="products_title">Наша продукция</h1>
+
+    <p class="description" data-i18n="products_description">
+        Выберите нужный вид фиксатора.
+    </p>
+
+    <div class="products">
+
+        <!-- 25 мм -->
+        <div class="product">
+            <div class="product-image">
+                <img class="img" src="./25 mm.jpg" alt="Фиксатор 25 мм">
+            </div>
+            <h3>Фиксатор 25 мм</h3>
+            <p data-i18n="concrete_spacer">Бетонный фиксатор.</p>
+            <button onclick="addToCart('Фиксатор 25 мм')" data-i18n="add_cart">
+                В корзину
+            </button>
+        </div>
+
+        <!-- 30 мм -->
+        <div class="product">
+            <div class="product-image">
+                <img class="img" src="30 мм.jpg" alt="Фиксатор 30 мм">
+            </div>
+            <h3>Фиксатор 30 мм</h3>
+            <p data-i18n="concrete_spacer">Бетонный фиксатор.</p>
+            <button onclick="addToCart('Фиксатор 30 мм')" data-i18n="add_cart">
+                В корзину
+            </button>
+        </div>
+
+        <!-- 40 мм -->
+        <div class="product">
+            <div class="product-image">
+                <img class="img" src="40 мм.jpg" alt="Фиксатор 40 мм">
+            </div>
+            <h3>Фиксатор 40 мм</h3>
+            <p data-i18n="concrete_spacer">Бетонный фиксатор.</p>
+            <button onclick="addToCart('Фиксатор 40 мм')" data-i18n="add_cart">
+                В корзину
+            </button>
+        </div>
+
+        <!-- 50 мм -->
+        <div class="product">
+            <div class="product-image">
+                <div class="product-placeholder">
+                <img class="img" src="50мм.jpg" alt="">
+                </div>
+            </div>
+            <h3>Фиксатор 50 мм</h3>
+            <p data-i18n="concrete_spacer">Бетонный фиксатор.</p>
+            <button onclick="addToCart('Фиксатор 50 мм')" data-i18n="add_cart">
+                В корзину
+            </button>
+        </div>
+
+        <!-- 50 ВП -->
+        <div class="product">
+            <div class="product-image">
+                <div class="product-placeholder">
+                    <img class="img" src="50вп.jpg" alt="">
+                </div>
+            </div>
+            <h3>Фиксатор 50 ВП</h3>
+            <p data-i18n="concrete_spacer">Бетонный фиксатор.</p>
+            <button onclick="addToCart('Фиксатор 50 ВП')" data-i18n="add_cart">
+                В корзину
+            </button>
+        </div>
+
+        <!-- Универсальный -->
+        <div class="product">
+            <div class="product-image">
+                <div class="product-placeholder">ч1
+                    <img class="img" src="универсал.jpg" alt="">
+                </div>
+            </div>
+            <h3>Универсальный фиксатор</h3>
+            <p data-i18n="universal_description">Универсальное применение.</p>
+            <button onclick="addToCart('Универсальный фиксатор')" data-i18n="add_cart">
+                В корзину
+            </button>
+        </div>
+
+    </div>
+</main>
+
+<script src="js/translations.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
