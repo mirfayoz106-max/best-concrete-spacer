@@ -1,12 +1,84 @@
 
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BEST CONCRETE SPACER</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/effects.js"></script>
+
+    <style>
+        .stats-section {
+            padding: 45px 0;
+            margin: 30px 0;
+        }
+
+        .stats-heading {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #19251d, #101812);
+            border: 1px solid #344b38;
+            border-radius: 15px;
+            padding: 28px 20px;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-7px);
+            border-color: #b5f52e;
+        }
+
+        .stat-number {
+            color: #b5f52e;
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            color: #aab5ac;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .stat-line {
+            width: 40px;
+            height: 3px;
+            background: #b5f52e;
+            margin-top: 18px;
+            border-radius: 5px;
+        }
+
+        @media(max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 500px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-heading {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <aside class="sidebar">
@@ -26,6 +98,7 @@
     <a href="cart.html" data-i18n="cart">Корзина</a>
     <a href="register.html" data-i18n="order">Оформить заказ</a>
     <a href="contact.html" data-i18n="contacts">Контакты</a>
+    <a href="certificates.html">Сертификат</a>
 
     <div class="sidebar-bottom">
         BEST CONCRETE SPACER<br>
@@ -56,6 +129,54 @@
         </a>
 
     </section>
+
+    <!-- STATISTICS -->
+
+    <section class="stats-section">
+
+        <p class="green-text">BEST CONCRETE SPACER</p>
+
+        <h2 class="stats-heading">
+            Наши показатели
+        </h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-number">
+                    <span class="counter" data-target="6">0</span>+
+                </div>
+                <p>Товаров в нашем каталоге</p>
+                <div class="stat-line"></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">
+                    <span class="counter" data-target="3">0</span>
+                </div>
+                <p>Типа продукции в сертификате</p>
+                <div class="stat-line"></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">
+                    <span class="counter" data-target="3">0</span>
+                </div>
+                <p>Языка на нашем сайте</p>
+                <div class="stat-line"></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">WORLD</div>
+                <p>Возможность доставки по всему миру</p>
+                <div class="stat-line"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- COMPANY -->
 
     <section class="content">
 
@@ -101,8 +222,55 @@
 
 </main>
 
+<script src="js/navigation.js"></script>
 <script src="js/translations.js"></script>
 <script src="js/app.js"></script>
+<script src="js/transitions.js"></script>
+
+<script>
+    const counters = document.querySelectorAll(".counter");
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                const counter = entry.target;
+                const target = Number(counter.dataset.target);
+                const duration = 1200;
+                const start = performance.now();
+
+                function update(currentTime) {
+
+                    const progress = Math.min(
+                        (currentTime - start) / duration, 1
+                    );
+
+                    const value = Math.floor(progress * target);
+
+                    counter.textContent = value;
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    }
+
+                }
+
+                requestAnimationFrame(update);
+
+                observer.unobserve(counter);
+            }
+
+        });
+
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => {
+        observer.observe(counter);
+    });
+</script>
+
 
 </body>
 </html>
